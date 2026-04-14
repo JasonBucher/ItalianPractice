@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { base } from '$app/paths';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -33,6 +34,9 @@
 <svelte:head>
 	<title>Italian Practice</title>
 	<meta name="description" content="Practice and learn Italian with spaced repetition flashcards" />
+	<link rel="manifest" href="{base}/manifest.json" />
+	<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="{base}/icon-192.svg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
