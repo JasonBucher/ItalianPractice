@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { userStore } from '$lib/stores/user.svelte';
@@ -59,7 +60,7 @@
 				direction
 			})
 		);
-		goto('/practice/session');
+		goto(`${base}/practice/session`);
 	}
 
 	function toggleCategory(catId: string) {

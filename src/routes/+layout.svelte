@@ -26,7 +26,7 @@
 		ready = true;
 
 		if (!userStore.isOnboarded && !$page.url.pathname.includes('/onboarding')) {
-			goto('/onboarding');
+			goto(`${base}/onboarding`);
 		}
 	});
 </script>

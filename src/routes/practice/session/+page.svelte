@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { nanoid } from 'nanoid';
@@ -57,7 +58,7 @@
 	onMount(() => {
 		const raw = sessionStorage.getItem('practice_session');
 		if (!raw) {
-			goto('/practice');
+			goto(`${base}/practice`);
 			return;
 		}
 		sessionData = JSON.parse(raw);
@@ -195,13 +196,13 @@
 
 			<div class="flex gap-3">
 				<button
-					onclick={() => goto('/practice')}
+					onclick={() => goto(`${base}/practice`)}
 					class="flex-1 rounded-xl border border-border px-4 py-3 font-medium transition-colors hover:bg-surface-dim"
 				>
 					Practice Again
 				</button>
 				<button
-					onclick={() => goto('/')}
+					onclick={() => goto(`${base}/`)}
 					class="flex-1 rounded-xl bg-primary px-4 py-3 font-medium text-white transition-colors hover:bg-primary-dark"
 				>
 					Done
@@ -219,7 +220,7 @@
 					if (results.length > 0) {
 						done = true;
 					} else {
-						goto('/practice');
+						goto(`${base}/practice`);
 					}
 				}}
 				class="rounded-lg p-2 hover:bg-surface-dim"

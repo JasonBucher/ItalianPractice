@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { userStore } from '$lib/stores/user.svelte';
 	import { cardStore } from '$lib/stores/cards.svelte';
@@ -140,7 +141,7 @@
 		await clearAllData();
 		userStore.clearAll();
 		showResetAllConfirm = false;
-		goto('/onboarding');
+		goto(`${base}/onboarding`);
 	}
 </script>
 

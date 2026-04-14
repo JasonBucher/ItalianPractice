@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { userStore } from '$lib/stores/user.svelte';
 	import { cardStore } from '$lib/stores/cards.svelte';
@@ -22,7 +23,7 @@
 			await cardStore.seedCards(cards);
 		}
 
-		goto('/');
+		goto(`${base}/`);
 	}
 </script>
 

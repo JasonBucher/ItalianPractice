@@ -1,19 +1,21 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { page } from '$app/stores';
 
 	let { layout = 'bottom' }: { layout?: 'bottom' | 'sidebar' } = $props();
 
 	const tabs = [
-		{ href: '/', label: 'Home', icon: 'home' },
-		{ href: '/practice', label: 'Practice', icon: 'play' },
-		{ href: '/browse', label: 'Browse', icon: 'book' },
-		{ href: '/progress', label: 'Progress', icon: 'chart' },
-		{ href: '/settings', label: 'Settings', icon: 'settings' }
+		{ path: '/', label: 'Home', icon: 'home' },
+		{ path: '/practice', label: 'Practice', icon: 'play' },
+		{ path: '/browse', label: 'Browse', icon: 'book' },
+		{ path: '/progress', label: 'Progress', icon: 'chart' },
+		{ path: '/settings', label: 'Settings', icon: 'settings' }
 	];
 
-	function isActive(href: string, pathname: string): boolean {
-		if (href === '/') return pathname === '/';
-		return pathname.startsWith(href);
+	function isActive(path: string, pathname: string): boolean {
+		const fullPath = base + path;
+		if (path === '/') return pathname === base || pathname === base + '/';
+		return pathname.startsWith(fullPath);
 	}
 </script>
 
@@ -48,9 +50,9 @@
 	<nav class="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-surface safe-bottom">
 		<div class="flex items-center justify-around px-2 py-1">
 			{#each tabs as tab}
-				{@const active = isActive(tab.href, $page.url.pathname)}
+				{@const active = isActive(tab.path, $page.url.pathname)}
 				<a
-					href={tab.href}
+					href="{base}{tab.path}"
 					class="flex flex-col items-center gap-0.5 px-3 py-2 text-xs transition-colors
 						{active ? 'text-primary font-medium' : 'text-on-surface-muted'}"
 				>
@@ -68,9 +70,9 @@
 		</div>
 		<div class="flex flex-1 flex-col gap-1 px-3">
 			{#each tabs as tab}
-				{@const active = isActive(tab.href, $page.url.pathname)}
+				{@const active = isActive(tab.path, $page.url.pathname)}
 				<a
-					href={tab.href}
+					href="{base}{tab.path}"
 					class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors
 						{active ? 'bg-primary/10 text-primary font-medium' : 'text-on-surface-muted hover:bg-surface-bright'}"
 				>

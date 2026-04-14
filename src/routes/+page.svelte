@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { userStore } from '$lib/stores/user.svelte';
 	import { cardStore } from '$lib/stores/cards.svelte';
@@ -85,7 +86,7 @@
 		<!-- Quick Actions -->
 		<div class="mb-6 grid grid-cols-2 gap-3">
 			<button
-				onclick={() => goto('/practice')}
+				onclick={() => goto(`${base}/practice`)}
 				class="rounded-xl bg-primary px-4 py-4 text-left text-white transition-colors hover:bg-primary-dark"
 			>
 				<div class="text-lg font-semibold">Start Practice</div>
@@ -94,7 +95,7 @@
 				</div>
 			</button>
 			<button
-				onclick={() => goto('/practice?mode=weak')}
+				onclick={() => goto(`${base}/practice?mode=weak`)}
 				class="rounded-xl border border-border bg-surface px-4 py-4 text-left transition-colors hover:bg-surface-dim"
 			>
 				<div class="text-lg font-semibold">Weak Cards</div>
